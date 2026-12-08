@@ -110,8 +110,7 @@ const rooms = [
       <h2 class="text-3xl text-paper sm:text-4xl">Disponibilités et réservation</h2>
       <p class="mt-4 text-base leading-relaxed text-paper/75">Contactez-nous.</p>
       <div class="mt-6 flex flex-wrap justify-center gap-3">
-        <a href={`tel:${SITE.steph.tel}`} class="rounded-full bg-paper px-6 py-3 font-display text-sm uppercase tracking-tight text-fir">Stéphanie · {SITE.steph.phone}</a>
-        <a href={`tel:${SITE.vincent.tel}`} class="rounded-full bg-paper px-6 py-3 font-display text-sm uppercase tracking-tight text-fir">Vincent · {SITE.vincent.phone}</a>
+        <a href={`tel:${SITE.tel}`} class="rounded-full bg-paper px-6 py-3 font-display text-sm uppercase tracking-tight text-fir">{SITE.phone}</a>
       </div>
       <a href={`mailto:${SITE.email}?subject=${encodeURIComponent("Location de salle")}`} class="mt-4 inline-block break-all text-base text-paper underline decoration-paper/40 underline-offset-4">{SITE.email}</a>
     </div>

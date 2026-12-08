@@ -24,7 +24,7 @@ const exposants = [
   title="Événements"
   description="Portes ouvertes de Noël aux Ateliers du 9 : samedi 12 décembre 2026, de 10h à 18h, entrée gratuite."
   active="/evenements/"
-  cta={{ label: "Appeler Stéphanie", href: `tel:${SITE.steph.tel}`, secondaryLabel: "Email", secondaryHref: `mailto:${SITE.email}` }}
+  cta={{ label: "Appeler", href: `tel:${SITE.tel}`, secondaryLabel: "Email", secondaryHref: `mailto:${SITE.email}` }}
 >
   <section>
     <div class="h-64 overflow-hidden md:h-96">
@@ -73,7 +73,7 @@ const exposants = [
       </div>
 
       <div class="mt-10 flex flex-wrap gap-3">
-        <a href={`tel:${SITE.steph.tel}`} class="rounded-full bg-fir px-6 py-3 font-display text-sm uppercase tracking-tight text-paper">Contact : {SITE.steph.phone}</a>
+        <a href={`tel:${SITE.tel}`} class="rounded-full bg-fir px-6 py-3 font-display text-sm uppercase tracking-tight text-paper">Contact : {SITE.phone}</a>
       </div>
       </div>
 
@@ -81,7 +81,7 @@ const exposants = [
         <a href={afficheFull.src} target="_blank" rel="noopener" class="group block" aria-label="Ouvrir l'affiche des portes ouvertes de Noël en grand">
           <Image
             src={affiche}
-            alt="Affiche : Portes ouvertes de Noël aux Ateliers du 9, samedi 12 décembre 2026 de 10h à 18h, entrée gratuite. Exposants : H2O, Guy Demarle, Victoria Bijoux, Elora, Kobold, Tupperware, Secrets de miel, Just, Oika-Oika. Produits du terroir, paniers gourmands. Contact : 06 74 78 14 49, Stéphanie Ollivier."
+            alt="Affiche : Portes ouvertes de Noël aux Ateliers du 9, samedi 12 décembre 2026 de 10h à 18h, entrée gratuite. Exposants : H2O, Guy Demarle, Victoria Bijoux, Elora, Kobold, Tupperware, Secrets de miel, Just, Oika-Oika. Produits du terroir, paniers gourmands. Contact : 07 67 60 25 32, Stéphanie Ollivier."
             class="w-full border border-taupe transition-transform duration-500 group-hover:scale-[1.01]"
             widths={[400, 700, 1000]}
             sizes="(min-width: 768px) 40vw, 100vw"
@@ -99,8 +99,7 @@ const exposants = [
       <h2 class="text-3xl text-fir sm:text-4xl">Une question ?</h2>
       <p class="mt-4 text-base leading-relaxed text-ink/75">Stéphanie et Vincent vous répondent directement.</p>
       <div class="mt-6 flex flex-wrap justify-center gap-3">
-        <a href={`tel:${SITE.steph.tel}`} class="rounded-full bg-fir px-6 py-3 font-display text-sm uppercase tracking-tight text-paper">Stéphanie · {SITE.steph.phone}</a>
-        <a href={`tel:${SITE.vincent.tel}`} class="rounded-full border-2 border-fir px-6 py-3 font-display text-sm uppercase tracking-tight text-fir">Vincent · {SITE.vincent.phone}</a>
+        <a href={`tel:${SITE.tel}`} class="rounded-full bg-fir px-6 py-3 font-display text-sm uppercase tracking-tight text-paper">{SITE.phone}</a>
       </div>
     </div>
   </section>

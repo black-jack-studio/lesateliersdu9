@@ -12,17 +12,14 @@ import { Image } from "astro:assets";
       </div>
 
       <div>
-        <h3 class="font-display text-lg uppercase tracking-tight text-paper/50">Stéphanie</h3>
+        <h3 class="font-display text-lg uppercase tracking-tight text-paper/50">Téléphone</h3>
+        <a href={`tel:${SITE.tel}`} class="mt-1 block py-2 text-sm hover:text-paper/70">{SITE.phone}</a>
+        <h3 class="mt-6 font-display text-lg uppercase tracking-tight text-paper/50">Stéphanie</h3>
         <p class="mt-1 text-sm leading-relaxed">
-          <a href={`tel:${SITE.steph.tel}`} class="block py-2 hover:text-paper/70">{SITE.steph.phone}</a>
           <span class="flex gap-6">
             <a href={SITE.steph.instagram} target="_blank" rel="noopener" class="py-2 hover:text-paper/70">Instagram</a>
             <a href={SITE.steph.youtube} target="_blank" rel="noopener" class="py-2 hover:text-paper/70">YouTube</a>
           </span>
-        </p>
-        <h3 class="mt-6 font-display text-lg uppercase tracking-tight text-paper/50">Vincent</h3>
-        <p class="mt-1 text-sm leading-relaxed">
-          <a href={`tel:${SITE.vincent.tel}`} class="block py-2 hover:text-paper/70">{SITE.vincent.phone}</a>
         </p>
       </div>
 
