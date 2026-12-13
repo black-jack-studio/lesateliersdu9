@@ -1,0 +1,11 @@
+{
+  // Site statique Astro : Cloudflare publie le contenu de dist/.
+  // Sans ce fichier, « wrangler deploy » tente de reconfigurer le projet et échoue.
+  // Le domaine lesateliersdu9.fr est rattaché au Worker dans le tableau de bord Cloudflare.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "lesateliersdu9",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
