@@ -1,0 +1,143 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { SITE } from "../data/nav";
+
+// Toute valeur laissée à null s'affiche « À compléter » sur la page.
+// Ne pas publier tant qu'il en reste.
+const societe: { label: string; value: string | null; aide?: string }[] = [
+  { label: "Forme juridique", value: "Société par actions simplifiée (SAS) au capital de 2\u00a0000\u00a0€" },
+  { label: "Siège social", value: "9 rue de la Godefroy, 37800 Sainte-Catherine-de-Fierbois" },
+  { label: "Immatriculation", value: "RCS Tours 131\u00a0168\u00a0775" },
+  { label: "SIRET du siège", value: "131\u00a0168\u00a0775\u00a000016" },
+  { label: "Directeur de la publication", value: "Vincent Machet, président" },
+];
+
+// Obligatoire pour vendre à des particuliers. Tant que la SAS n'a pas adhéré à un
+// médiateur, laisser null : rien ne s'affiche. Ensuite : { nom, adresse, site }.
+const mediateur = null as { nom: string; adresse: string; site: string } | null;
+
+const h2 = "border-t border-taupe pt-8 text-3xl text-fir";
+const h3 = "mt-8 text-xl text-fir";
+const p = "mt-4 text-base leading-relaxed text-ink/75";
+const lien = "text-fir underline decoration-taupe underline-offset-4";
+const manque = "bg-[#ffe27a] px-1 text-ink";
+---
+
+<Layout
+  title="Mentions légales et confidentialité"
+  description="Mentions légales et protection des données personnelles du site Les Ateliers du 9."
+>
+  <section class="bg-fir px-5 py-16 text-center md:px-8 md:py-20">
+    <h1 class="text-balance text-4xl text-paper sm:text-6xl">Mentions légales et confidentialité</h1>
+  </section>
+
+  <div class="mx-auto flex max-w-3xl flex-col gap-16 px-5 py-16 md:px-8 md:py-24">
+    <section>
+      <h2 class={h2}>Qui édite ce site</h2>
+      <p class={p}>Le site lesateliersdu9.fr est édité par la société Les Ateliers du 9.</p>
+      <dl class="mt-6 flex flex-col gap-4 text-base">
+        {societe.map((i) => (
+          <div>
+            <dt class="text-sm text-ink/70">{i.label}</dt>
+            <dd>{i.value ?? <mark class={manque}>À compléter : {i.aide}</mark>}</dd>
+          </div>
+        ))}
+        <div>
+          <dt class="text-sm text-ink/70">Téléphone</dt>
+          <dd><a href={`tel:${SITE.tel}`} class={lien}>{SITE.phone}</a></dd>
+        </div>
+        <div>
+          <dt class="text-sm text-ink/70">Email</dt>
+          <dd><a href={`mailto:${SITE.email}`} class={`${lien} break-all`}>{SITE.email}</a></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section>
+      <h2 class={h2}>Hébergeur</h2>
+      <p class={p}>
+        Cloudflare, Inc.<br />
+        101 Townsend St, San Francisco, CA 94107, États-Unis<br />
+        Téléphone : <a href="tel:+16503198930" class={lien}>+1 650 319 8930</a><br />
+        <a href="https://www.cloudflare.com/" target="_blank" rel="noopener" class={lien}>cloudflare.com</a>
+      </p>
+    </section>
+
+    <section>
+      <h2 class={h2}>Textes, photos et marques</h2>
+      <p class={p}>
+        Pour réutiliser un texte, une photo ou un logo de ce site, demandez-nous d'abord notre accord. Les marques
+        citées, comme Guy Demarle, Kobold et Vorwerk, appartiennent à leurs propriétaires respectifs.
+      </p>
+    </section>
+
+    <section>
+      <h2 class={h2}>En cas de litige</h2>
+      <p class={p}>
+        Écrivez-nous d'abord : nous chercherons une solution ensemble.
+      </p>
+      {mediateur && (
+        <p class={p}>
+          Si le désaccord persiste, tout consommateur peut saisir gratuitement notre médiateur de la consommation :<br />
+          {mediateur.nom}<br />
+          {mediateur.adresse}<br />
+          <a href={mediateur.site} target="_blank" rel="noopener" class={lien}>{mediateur.site}</a>
+        </p>
+      )}
+    </section>
+
+    <section id="confidentialite" class="scroll-mt-28">
+      <h2 class={h2}>Vos données personnelles</h2>
+
+      <h3 class={h3}>Ce que nous recevons</h3>
+      <p class={p}>
+        Ce site n'a ni formulaire ni compte client. Nous recevons uniquement ce que vous nous donnez en nous appelant ou
+        en nous écrivant : votre nom, votre numéro, votre adresse email, le contenu de votre message et, si vous
+        commandez un produit, les informations utiles à la commande. Sans
+        coordonnées, nous ne pouvons pas vous répondre.
+      </p>
+
+      <h3 class={h3}>Pourquoi</h3>
+      <p class={p}>
+        Ces informations servent à répondre à votre demande et à organiser votre atelier, votre séance, votre location
+        de salle ou votre commande. La base légale est la préparation ou l'exécution d'un contrat avec vous et, pour les autres demandes,
+        notre intérêt légitime à vous répondre.
+      </p>
+
+      <h3 class={h3}>Qui y a accès</h3>
+      <p class={p}>
+        La société Les Ateliers du 9 est responsable de ces données. Stéphanie Ollivier et Vincent Machet y ont accès
+        pour vous répondre. Nos emails passent par Gmail, un service de Google. Cloudflare, notre hébergeur, traite des données techniques de
+        connexion, comme l'adresse IP, pour afficher et protéger le site. Ces deux entreprises peuvent traiter des
+        données aux États-Unis, dans le cadre de l'accord « Data Privacy Framework » entre l'Union européenne et les
+        États-Unis.
+      </p>
+      <p class={p}>
+        Si vous commandez un produit Guy Demarle ou Kobold, nous transmettons à Guy Demarle ou à Vorwerk, le fabricant
+        de Kobold, les coordonnées nécessaires au traitement de votre commande. Chaque entreprise les utilise ensuite
+        selon sa propre politique de confidentialité.
+      </p>
+
+      <h3 class={h3}>Combien de temps</h3>
+      <p class={p}>
+        Nous gardons vos messages et vos coordonnées trois ans au maximum après notre dernier échange. Les factures et
+        documents comptables sont conservés dix ans, comme la loi l'exige.
+      </p>
+
+      <h3 class={h3}>Vos droits</h3>
+      <p class={p}>
+        Vous pouvez demander à consulter, corriger, effacer ou récupérer vos données, en limiter l'usage ou vous y
+        opposer. Écrivez à <a href={`mailto:${SITE.email}`} class={`${lien} break-all`}>{SITE.email}</a>. Si notre
+        réponse ne vous convient pas, vous pouvez adresser une réclamation à la <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener" class={lien}>CNIL</a>.
+      </p>
+
+      <h3 class={h3}>Cookies</h3>
+      <p class={p}>
+        Ce site n'utilise ni cookie publicitaire, ni outil de mesure d'audience. Les liens vers Facebook, Instagram,
+        YouTube et Aromethyl mènent à d'autres sites, qui appliquent leurs propres règles.
+      </p>
+    </section>
+
+    <p class="text-sm text-ink/70">Dernière mise à jour : décembre 2026</p>
+  </div>
+</Layout>
