@@ -4,6 +4,8 @@ import { SITE } from "../data/nav";
 import { Image } from "astro:assets";
 import casiers from "../assets/photos/casiers.jpg";
 
+const products = [{ name: "3 œufs", price: "99 €" }];
+
 const online = [
   { n: "01", title: "Achetez en ligne", text: "Choisissez votre produit et réglez en quelques clics." },
   { n: "02", title: "Recevez votre code", text: "Un code à usage unique vous est envoyé par SMS ou email." },
@@ -32,6 +34,18 @@ const online = [
       Dispositif en cours de lancement.
     </p>
   </div>
+
+  <section class="mx-auto max-w-xl px-5 pt-12 md:px-8">
+    <h2 class="text-2xl text-fir">En vente en ce moment</h2>
+    <ul class="mt-4 border-b border-taupe">
+      {products.map((p) => (
+        <li class="flex items-baseline justify-between gap-4 border-t border-taupe py-4">
+          <span class="text-lg font-bold text-fir">{p.name}</span>
+          <span class="font-display text-2xl text-fir">{p.price}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
 
   <section class="mx-auto max-w-xl px-5 py-12 md:px-8">
     <h2 class="text-2xl text-fir">Comment ça marche</h2>
