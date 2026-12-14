@@ -4,11 +4,11 @@ import { Image } from "astro:assets";
 import tartelettes from "../assets/photos/creation-tartelettes.jpg";
 import kobold from "../assets/photos/kobold-salle-de-bain.jpg";
 import stephPortrait from "../assets/photos/steph-portrait.jpg";
-import koboldVk7 from "../assets/photos/kobold-aspirateur-vk7.jpg";
-import koboldRobot from "../assets/photos/kobold-robot-vr7.jpg";
-import koboldDuo from "../assets/photos/kobold-duo-speed.jpg";
-import koboldTextile from "../assets/photos/kobold-brosseur-textile.jpg";
-import koboldVitres from "../assets/photos/kobold-vit-power.jpg";
+import koboldVk7 from "../assets/photos/kobold-aspirateur-vk7-v2.jpg";
+import koboldRobot from "../assets/photos/kobold-robot-vr7-v3.jpg";
+import koboldDuo from "../assets/photos/kobold-duo-speed-v2.jpg";
+import koboldTextile from "../assets/photos/kobold-brosseur-textile-v2.jpg";
+import koboldVitres from "../assets/photos/kobold-vit-power-v2.jpg";
 import cuisineGuyDemarle from "../assets/photos/cuisine-guy-demarle.jpg";
 import smarties from "../assets/photos/creation-smarties.jpg";
 import sushi from "../assets/photos/creation-sushi.jpg";
@@ -79,10 +79,10 @@ const creations = [
     ]}
   />
 
-  <section class="mx-auto max-w-4xl px-5 py-16 md:px-8 md:py-24">
+  <section class="mx-auto max-w-4xl px-5 py-8 md:px-8 md:py-12">
     <div class="flex flex-col gap-10">
       {offers.map((o) => (
-        <div class="grid grid-cols-[3rem_1fr] gap-4 border-t border-taupe pt-6 md:grid-cols-[4rem_1fr]">
+        <div class="grid grid-cols-[3rem_1fr] gap-4 border-t border-taupe pt-6 first:border-t-0 first:pt-0 md:grid-cols-[4rem_1fr]">
           <span class="font-display text-2xl text-fir/40 md:text-3xl">{o.n}</span>
           <div>
             <h2 class="text-2xl text-fir md:text-3xl">{o.title}</h2>

@@ -55,29 +55,20 @@ import { SITE } from "../data/nav";
 </style>
 
 <script>
-  const CLOSED = "carte-news-fermee"; // fermée : revient à la prochaine visite
-  const JOINED = "carte-news-chaine"; // chaîne ouverte : ne revient plus sur cet appareil
-
-  const read = (s: () => Storage, k: string) => { try { return s().getItem(k); } catch { return null; } };
-  const write = (s: () => Storage, k: string) => { try { s().setItem(k, "1"); } catch { /* stockage bloqué */ } };
-  const session = () => window.sessionStorage;
-  const local = () => window.localStorage;
-
+  // Toujours affichée à l'ouverture d'une page, même après l'avoir fermée ou avoir ouvert la chaîne
   const card = document.querySelector<HTMLElement>("[data-news]");
-  if (card && !read(session, CLOSED) && !read(local, JOINED)) {
-    card.hidden = false; // glisse dès l'ouverture du site
-    const leave = () => {
-      card.classList.add("is-leaving");
-      setTimeout(() => { card.hidden = true; }, 300);
+  if (card) {
+    const show = () => {
+      card.classList.remove("is-leaving");
+      card.hidden = false;
     };
+    show();
+    // Retour arrière : le navigateur peut rendre la page telle qu'on l'a quittée
+    window.addEventListener("pageshow", (e) => { if (e.persisted) show(); });
 
     card.querySelector("[data-news-close]")!.addEventListener("click", () => {
-      write(session, CLOSED);
-      leave();
-    });
-    card.querySelector("[data-news-join]")!.addEventListener("click", () => {
-      write(local, JOINED);
-      leave();
+      card.classList.add("is-leaving");
+      setTimeout(() => { card.hidden = true; }, 300);
     });
   }
 </script>
