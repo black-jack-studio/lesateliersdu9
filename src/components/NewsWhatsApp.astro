@@ -55,18 +55,31 @@ import { SITE } from "../data/nav";
 </style>
 
 <script>
-  // Toujours affichée à l'ouverture d'une page, même après l'avoir fermée ou avoir ouvert la chaîne
+  // Fermée avec la croix : cachée tant qu'on navigue dans le site.
+  // Elle revient si on recharge la page ou si on rouvre le site.
+  const KEY = "carte-news-fermee";
+  const isClosed = () => { try { return sessionStorage.getItem(KEY) === "1"; } catch { return false; } };
+  const setClosed = (v: boolean) => {
+    try { v ? sessionStorage.setItem(KEY, "1") : sessionStorage.removeItem(KEY); } catch { /* stockage bloqué */ }
+  };
+
   const card = document.querySelector<HTMLElement>("[data-news]");
   if (card) {
-    const show = () => {
-      card.classList.remove("is-leaving");
-      card.hidden = false;
-    };
-    show();
+    const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    const fromSite = document.referrer.startsWith(location.origin + "/");
+    const browsing = nav?.type === "back_forward" || (nav?.type !== "reload" && fromSite);
+    if (!browsing) setClosed(false);
+    card.hidden = isClosed();
+
     // Retour arrière : le navigateur peut rendre la page telle qu'on l'a quittée
-    window.addEventListener("pageshow", (e) => { if (e.persisted) show(); });
+    window.addEventListener("pageshow", (e) => {
+      if (!e.persisted) return;
+      card.classList.remove("is-leaving");
+      card.hidden = isClosed();
+    });
 
     card.querySelector("[data-news-close]")!.addEventListener("click", () => {
+      setClosed(true);
       card.classList.add("is-leaving");
       setTimeout(() => { card.hidden = true; }, 300);
     });
