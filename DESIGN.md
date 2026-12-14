@@ -20,7 +20,7 @@ Defined in `src/styles/global.css` under `@theme` (Tailwind v4): `--color-fir`, 
 
 - `Header.astro` — sticky fir-green bar, white wordmark, desktop inline nav, mobile full-screen beige takeover menu (pure CSS checkbox toggle, no JS), numbered links.
 - `Footer.astro` — fir-green, white wordmark, both practitioners' contact details, address, socials.
-- `StickyCta.astro` — mobile-only fixed bottom bar, one or two pill actions (primary fir-filled, secondary fir-outlined); every page declares its own `cta` prop.
+- `NewsWhatsApp.astro` — small rounded beige card, bottom right on every page, slides in from the right edge and links to the WhatsApp channel (client-requested exception to the no-shadow, no-rounded-card rule).
 - Module tiles (home) — mixed-size grid (two large practitioner tiles, two smaller offer tiles), photo bleeds under a fir-green wash, numbered kicker line, no identical card grid.
 
 ## Imagery

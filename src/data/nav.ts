@@ -18,5 +18,6 @@ export const SITE = {
   vincentSite: "https://aromethyl.fr/",
   facebook: "https://www.facebook.com/profile.php?id=61566839937570",
   instagram: "https://instagram.com/les_ateliers_du_9",
+  whatsapp: "https://whatsapp.com/channel/0029Vb9bEjiBadmeucGpDS0A",
   linktree: "https://linktr.ee/lesateliersdu9",
 };
