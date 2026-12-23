@@ -48,34 +48,77 @@ const exposants = [
       <p class="font-display text-sm uppercase tracking-tight text-paper/60">À l'agenda</p>
       <h1 class="mt-2 text-5xl text-paper sm:text-6xl">Événements</h1>
       <p class="mx-auto mt-6 max-w-2xl text-balance text-lg leading-relaxed text-paper/80">
-        Les rendez-vous des Ateliers du 9, passés et à venir.
+        Les rendez-vous des Ateliers du 9, à venir et passés.
       </p>
     </div>
   </section>
 
-  <section id="passes" class="mx-auto max-w-6xl scroll-mt-24 px-5 py-16 md:px-8 md:py-24">
-    <h2 class="text-5xl text-fir sm:text-6xl">Événements passés</h2>
-    <article class="mt-8 grid gap-10 border-t-4 border-fir pt-8 md:grid-cols-[1.25fr_1fr] md:gap-14">
+  <section id="futurs" class="scroll-mt-24 bg-paper py-16 md:py-24">
+    <div class="mx-auto max-w-6xl px-5 md:px-8">
+      <h2 class="text-5xl text-fir sm:text-6xl">Événements futurs</h2>
+      <article class="mt-8 grid gap-10 border-t-4 border-fir pt-8 md:grid-cols-[1.25fr_1fr] md:gap-14">
+        <div>
+          <p class="text-base text-ink/75">Samedi 9 janvier 2027, de 10h à 12h30<br />Les Ateliers du 9, Sainte-Catherine-de-Fierbois</p>
+          <h3 class="mt-1 text-3xl text-fir sm:text-4xl">Atelier culinaire gratuit : les galettes !</h3>
+          <p class="mt-4 inline-block rounded-full bg-fir px-4 py-2 font-display text-base uppercase tracking-tight text-paper">Places limitées, pensez à réserver !</p>
+          <p class="mt-6 text-base leading-relaxed text-ink/75">
+            On commence l'année en cuisine ! Venez préparer et déguster avec nous une galette salée et une galette sucrée.
+          </p>
+
+          <h4 class="mt-10 border-t border-taupe pt-6 text-2xl text-fir">Au menu</h4>
+          <ul class="mt-4 flex flex-col gap-2 text-base leading-relaxed text-ink/75">
+            <li>Une galette aux pommes de terre</li>
+            <li>Une galette des rois originale et délicieuse</li>
+          </ul>
+
+          <h4 class="mt-10 border-t border-taupe pt-6 text-2xl text-fir">Inscriptions</h4>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <a href={`tel:${SITE.tel}`} class="rounded-full bg-fir px-6 py-3 font-display text-base uppercase tracking-tight text-paper">{SITE.phone}</a>
+            <a href={mailGalettes} class="rounded-full border-2 border-fir px-6 py-3 font-display text-base uppercase tracking-tight text-fir">S'inscrire par mail</a>
+          </div>
+          <p class="mt-4 break-words text-base text-ink/75">Ou écrivez à {SITE.email}</p>
+
+          <p class="mt-10 text-base leading-relaxed text-ink/75">
+            Belles fêtes à tous et à très vite !<br />
+            <span class="font-display text-xl text-fir">Stéphanie</span>
+          </p>
+        </div>
+
+        <Image
+          src={afficheGalettes}
+          alt="Affiche de l'atelier culinaire gratuit Les galettes, samedi 9 janvier de 10h à 12h30"
+          class="mx-auto h-auto w-full max-w-md self-start border border-taupe"
+          widths={[480, 800, 1080]}
+          sizes="(min-width: 768px) 448px, 100vw"
+        />
+      </article>
+    </div>
+  </section>
+
+  <section id="passes" class="scroll-mt-24 bg-fir py-16 md:py-24">
+    <div class="mx-auto max-w-6xl px-5 md:px-8">
+    <h2 class="text-5xl text-paper sm:text-6xl">Événements passés</h2>
+    <article class="mt-8 grid gap-10 border-t-4 border-paper pt-8 md:grid-cols-[1.25fr_1fr] md:gap-14">
       <div>
-      <p class="text-sm text-ink/70">Samedi 12 décembre 2026</p>
-      <h3 class="mt-1 text-3xl text-fir sm:text-4xl">Portes ouvertes de Noël : merci !</h3>
-      <p class="mt-6 text-base leading-relaxed text-ink/75">
+      <p class="text-sm text-paper/80">Samedi 12 décembre 2026</p>
+      <h3 class="mt-1 text-3xl text-paper sm:text-4xl">Portes ouvertes de Noël : merci !</h3>
+      <p class="mt-6 text-base leading-relaxed text-paper/85">
         Quelle belle journée aux Ateliers du 9 ! Vous êtes venus découvrir le lieu, rencontrer les exposants et partager un moment convivial à l'approche de Noël.
       </p>
-      <p class="mt-4 text-base leading-relaxed text-ink/75">
+      <p class="mt-4 text-base leading-relaxed text-paper/85">
         Un grand merci à vous tous qui avez poussé notre porte, et à nos exposants pour leur présence et leur bonne humeur.
       </p>
 
-      <h4 class="mt-10 border-t border-taupe pt-6 text-2xl text-fir">Merci à nos exposants</h4>
+      <h4 class="mt-10 border-t border-paper/25 pt-6 text-2xl text-paper">Merci à nos exposants</h4>
       <ul class="mt-4 flex flex-wrap gap-2">
         {exposants.map((e) => (
-          <li class="rounded-full border border-fir/30 px-4 py-2 text-sm text-fir">{e}</li>
+          <li class="rounded-full border border-paper/40 px-4 py-2 text-sm text-paper">{e}</li>
         ))}
       </ul>
 
-      <p class="mt-10 text-base leading-relaxed text-ink/75">
+      <p class="mt-10 text-base leading-relaxed text-paper/85">
         À très bientôt aux Ateliers du 9,<br />
-        <span class="font-display text-xl text-fir">Stéphanie et Vincent</span>
+        <span class="font-display text-xl text-paper">Stéphanie et Vincent</span>
       </p>
       </div>
 
@@ -87,54 +130,13 @@ const exposants = [
           poster={apercu.src}
           width="720"
           height="1280"
-          class="aspect-[9/16] h-auto w-full border border-taupe bg-fir-dark object-cover"
+          class="aspect-[9/16] h-auto w-full border border-paper/25 bg-fir-dark object-cover"
           aria-label="Vidéo des portes ouvertes de Noël aux Ateliers du 9 : les stands des exposants et la table gourmande"
         >
           <source src={videoNoel} type="video/mp4" />
         </video>
       </figure>
     </article>
-  </section>
-
-  <section id="futurs" class="scroll-mt-24 bg-fir py-16 md:py-24">
-    <div class="mx-auto max-w-6xl px-5 md:px-8">
-      <h2 class="text-5xl text-paper sm:text-6xl">Événements futurs</h2>
-      <article class="mt-8 grid gap-10 border-t-4 border-paper pt-8 md:grid-cols-[1.25fr_1fr] md:gap-14">
-        <div>
-          <p class="text-base text-paper/80">Samedi 9 janvier 2027, de 10h à 12h30<br />Les Ateliers du 9, Sainte-Catherine-de-Fierbois</p>
-          <h3 class="mt-1 text-3xl text-paper sm:text-4xl">Atelier culinaire gratuit : les galettes !</h3>
-          <p class="mt-4 inline-block rounded-full bg-paper px-4 py-2 font-display text-base uppercase tracking-tight text-fir">Places limitées, pensez à réserver !</p>
-          <p class="mt-6 text-base leading-relaxed text-paper/85">
-            On commence l'année en cuisine ! Venez préparer et déguster avec nous une galette salée et une galette sucrée.
-          </p>
-
-          <h4 class="mt-10 border-t border-paper/25 pt-6 text-2xl text-paper">Au menu</h4>
-          <ul class="mt-4 flex flex-col gap-2 text-base leading-relaxed text-paper/85">
-            <li>Une galette aux pommes de terre</li>
-            <li>Une galette des rois originale et délicieuse</li>
-          </ul>
-
-          <h4 class="mt-10 border-t border-paper/25 pt-6 text-2xl text-paper">Inscriptions</h4>
-          <div class="mt-4 flex flex-wrap gap-3">
-            <a href={`tel:${SITE.tel}`} class="rounded-full bg-paper px-6 py-3 font-display text-base uppercase tracking-tight text-fir">{SITE.phone}</a>
-            <a href={mailGalettes} class="rounded-full border-2 border-paper/60 px-6 py-3 font-display text-base uppercase tracking-tight text-paper">S'inscrire par mail</a>
-          </div>
-          <p class="mt-4 break-words text-base text-paper/85">Ou écrivez à {SITE.email}</p>
-
-          <p class="mt-10 text-base leading-relaxed text-paper/85">
-            Belles fêtes à tous et à très vite !<br />
-            <span class="font-display text-xl text-paper">Stéphanie</span>
-          </p>
-        </div>
-
-        <Image
-          src={afficheGalettes}
-          alt="Affiche de l'atelier culinaire gratuit Les galettes, samedi 9 janvier de 10h à 12h30"
-          class="mx-auto h-auto w-full max-w-md self-start"
-          widths={[480, 800, 1080]}
-          sizes="(min-width: 768px) 448px, 100vw"
-        />
-      </article>
     </div>
   </section>
 
