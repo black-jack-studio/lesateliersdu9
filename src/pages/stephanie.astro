@@ -23,6 +23,35 @@ import bouchees from "../assets/photos/creation-bouchees.jpg";
 import PractitionerHero from "../components/PractitionerHero.astro";
 import { SITE } from "../data/nav";
 
+// Mails pré-rédigés : le visiteur n'a plus qu'à compléter et envoyer.
+const mail = (objet: string, lignes: string[]) =>
+  `mailto:${SITE.email}?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(lignes.join("\r\n"))}`;
+
+const mailGuyDemarle = mail("Atelier Guy Demarle", [
+  "Bonjour Stéphanie,",
+  "",
+  "Je souhaiterais réserver un atelier culinaire Guy Demarle.",
+  "",
+  "Date souhaitée : ",
+  "Nombre de personnes : ",
+  "Lieu (chez moi ou aux Ateliers du 9) : ",
+  "Mon téléphone : ",
+  "",
+  "Merci, à bientôt !",
+]);
+
+const mailKobold = mail("Atelier Kobold", [
+  "Bonjour Stéphanie,",
+  "",
+  "Je souhaiterais réserver un atelier Kobold pour découvrir la gamme.",
+  "",
+  "Date souhaitée : ",
+  "Lieu (chez moi ou aux Ateliers du 9) : ",
+  "Mon téléphone : ",
+  "",
+  "Merci, à bientôt !",
+]);
+
 const offers = [
   {
     title: "Ateliers culinaires Guy Demarle",
@@ -68,7 +97,7 @@ const creations = [
     fullName="Stéphanie Ollivier"
     role="Guy Demarle & Kobold"
     lines={["Ateliers culinaires Guy Demarle.", "Démonstration Kobold de Vorwerk.", "À domicile ou aux Ateliers du 9."]}
-    cta={{ label: "Réserver un atelier", href: `mailto:${SITE.email}?subject=${encodeURIComponent("Réservation d'un atelier")}` }}
+    cta={{ label: "Réserver un atelier", href: mailGuyDemarle }}
     photos={[
       { img: tartelettes, alt: "Tartelettes aux radis réalisées en atelier", position: "50% 60%" },
       { img: fruitsRouges, alt: "Barquettes aux fruits rouges" },
@@ -134,7 +163,7 @@ const creations = [
             <li class="border-t border-taupe py-3">Il reconnaît le type de sol et adapte lui-même sa puissance.</li>
             <li class="border-y border-taupe py-3">Sac filtre certifié qui retient 99,99 % des poussières et allergènes.</li>
           </ul>
-          <a href={`mailto:${SITE.email}?subject=${encodeURIComponent("Démonstration Kobold")}`} class="mt-8 inline-block rounded-full bg-fir px-6 py-3 font-display text-sm uppercase tracking-tight text-paper transition-colors duration-200 hover:bg-fir-dark">Découvrir le Kobold chez vous</a>
+          <a href={mailKobold} class="mt-8 inline-block rounded-full bg-fir px-6 py-3 font-display text-sm uppercase tracking-tight text-paper transition-colors duration-200 hover:bg-fir-dark">Découvrir le Kobold chez vous</a>
         </div>
         <Image src={kobold} alt="L'aspirateur balai et le robot Kobold dans une salle de bain" class="aspect-[4/5] w-full object-cover" widths={[500, 800]} sizes="(min-width: 768px) 40vw, 100vw" />
       </div>
@@ -164,7 +193,7 @@ const creations = [
           Écrivez-nous, on vous répond rapidement.
         </p>
         <div class="mt-6">
-          <a href={`mailto:${SITE.email}?subject=${encodeURIComponent("Réservation d'un atelier")}`} class="inline-block rounded-full bg-fir px-6 py-3 font-display text-sm uppercase tracking-tight text-paper">Réserver un atelier</a>
+          <a href={mailGuyDemarle} class="inline-block rounded-full bg-fir px-6 py-3 font-display text-sm uppercase tracking-tight text-paper">Réserver un atelier</a>
         </div>
       </div>
     </div>
