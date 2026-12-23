@@ -1,3 +1,5 @@
-# Fichiers versionnés par Astro (polices, CSS, images) : mis en cache un an
+# Fichiers versionnés par Astro (polices, images) : revérifiés à chaque visite.
+# Pas de cache long ni « immutable » : Cloudflare applique aussi cet en-tête aux erreurs 404,
+# que les navigateurs garderaient alors un an après une mise en ligne.
 /_astro/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=0, must-revalidate
