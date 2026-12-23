@@ -10,9 +10,9 @@ const { active } = Astro.props;
 ---
 
 <header class="sticky top-0 z-50 bg-fir">
-  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 md:px-8">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2 md:px-8">
     <a href="/" class="shrink-0" aria-label={`${SITE.name}, accueil`}>
-      <Image src={wordmarkWhite} alt={SITE.name} class="h-9 w-auto md:h-11" width={380} height={220} />
+      <Image src={wordmarkWhite} alt={SITE.name} class="h-12 w-auto md:h-14" width={380} height={220} />
     </a>
 
     <nav class="hidden md:flex md:items-baseline md:gap-6 lg:gap-8">
@@ -43,8 +43,8 @@ const { active } = Astro.props;
     <div
       class="pointer-events-none fixed inset-0 z-40 flex flex-col bg-paper opacity-0 transition-opacity duration-300 peer-checked:pointer-events-auto peer-checked:opacity-100 md:hidden"
     >
-      <div class="flex items-center justify-between px-5 py-3">
-        <Image src={wordmarkWhite} alt="" aria-hidden="true" class="h-9 w-auto opacity-0" width={380} height={220} />
+      <div class="flex items-center justify-between px-5 py-2">
+        <Image src={wordmarkWhite} alt="" aria-hidden="true" class="h-12 w-auto opacity-0" width={380} height={220} />
         <label for="nav-toggle" class="flex h-10 w-10 items-center justify-center" aria-label="Fermer le menu">
           <span class="relative block h-6 w-6">
             <span class="absolute left-0 top-1/2 h-[3px] w-6 -translate-y-1/2 rotate-45 bg-fir"></span>
@@ -57,11 +57,10 @@ const { active } = Astro.props;
           <a
             href={item.href}
             class:list={[
-              "flex items-baseline gap-3 border-b border-taupe py-3 font-display text-3xl uppercase tracking-tight text-fir",
+              "border-b border-taupe py-3 font-display text-3xl uppercase tracking-tight text-fir",
               { "text-fir/50": active !== item.href },
             ]}
           >
-            <span class="font-body text-xs font-normal tracking-normal text-fir/50">{item.n}</span>
             {item.label}
           </a>
         ))}

@@ -16,7 +16,6 @@ const durations = ["1 heure", "2 heures", "3 heures", "½ journée (4 h)", "5 he
 
 const rooms = [
   {
-    n: "01",
     name: "Espace culinaire, réunion et yoga",
     size: "60 m²",
     desc: "Un bureau, un espace cuisine, des WC et une salle modulable : réunion, yoga, atelier ou espace de travail.",
@@ -32,7 +31,6 @@ const rooms = [
     ],
   },
   {
-    n: "02",
     name: "Bureau et cabinet",
     size: "20 m²",
     desc: "Deux pièces : un bureau pour le coaching et un espace bien-être pour le yoga, les postures ou le massage. WC sur place.",
@@ -54,7 +52,7 @@ const rooms = [
   active="/location-de-salles/"
 >
   <section class="mx-auto max-w-3xl px-5 py-16 text-center md:px-8 md:py-24">
-    <p class="font-display text-sm uppercase tracking-tight text-fir/50">05 · À louer</p>
+    <p class="font-display text-sm uppercase tracking-tight text-fir/50">À louer</p>
     <h1 class="mt-2 text-5xl text-fir sm:text-6xl">Louez nos locaux</h1>
     <p class="mt-6 text-balance text-lg leading-relaxed text-ink/75">
       Vous cherchez un espace pour vos ateliers, vos séances, vos formations ou vos réunions ? Deux espaces sont
@@ -69,7 +67,7 @@ const rooms = [
           <div class="grid gap-8 md:grid-cols-2 md:items-start md:gap-10">
             <PhotoCarousel images={[{ img: room.img, alt: room.alt }, ...room.gallery]} label={`Photos : ${room.name}`} />
             <div>
-              <span class="font-body text-xs text-fir/50">{room.n} · {room.size}</span>
+              <span class="font-body text-xs text-fir/50">{room.size}</span>
               <h2 class="mt-1 text-3xl text-fir sm:text-4xl">{room.name}</h2>
               <p class="mt-3 max-w-md text-base leading-relaxed text-ink/75">{room.desc}</p>
 

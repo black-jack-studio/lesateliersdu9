@@ -10,7 +10,7 @@ Fir-green stamp/poster system built from the client's own brand kit, not a gener
 
 - Display/headings: Londrina Solid, uppercase, tight tracking (`-0.02em`), tight leading (`0.92`) — self-hosted via `@fontsource/londrina-solid`.
 - Body/UI: DM Sans — self-hosted via `@fontsource/dm-sans` (400/500/700).
-- Numbered module markers (`01`, `02`...) run as a real wayfinding sequence across nav and page sections, echoing the kit's sticker/stamp motif — not decorative section numbering.
+- No numbered markers (`01`, `02`...) anywhere: removed on 23/12/2026 at the owners' request.
 
 ## Tokens
 
@@ -18,10 +18,10 @@ Defined in `src/styles/global.css` under `@theme` (Tailwind v4): `--color-fir`, 
 
 ## Components
 
-- `Header.astro` — sticky fir-green bar, white wordmark, desktop inline nav, mobile full-screen beige takeover menu (pure CSS checkbox toggle, no JS), numbered links.
+- `Header.astro` — sticky fir-green bar, white wordmark, desktop inline nav, mobile full-screen beige takeover menu (pure CSS checkbox toggle, no JS).
 - `Footer.astro` — fir-green, white wordmark, both practitioners' contact details, address, socials.
 - `NewsWhatsApp.astro` — small rounded beige card, bottom right on every page, slides in from the right edge and links to the WhatsApp channel (client-requested exception to the no-shadow, no-rounded-card rule).
-- Module tiles (home) — mixed-size grid (two large practitioner tiles, two smaller offer tiles), photo bleeds under a fir-green wash, numbered kicker line, no identical card grid.
+- Module tiles (home) — mixed-size grid (two large practitioner tiles, two smaller offer tiles), photo bleeds under a fir-green wash, short kicker line, no identical card grid.
 
 ## Imagery
 

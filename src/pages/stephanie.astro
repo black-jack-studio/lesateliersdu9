@@ -25,17 +25,14 @@ import { SITE } from "../data/nav";
 
 const offers = [
   {
-    n: "01",
     title: "Ateliers culinaires Guy Demarle",
     text: "Cuisiner entre amis ou en famille, en matinée, après-midi ou soirée, avec du matériel de professionnel. De 4 à 10 personnes, sur inscription.",
   },
   {
-    n: "02",
     title: "Démonstration Kobold",
     text: "Présentation de la gamme Kobold de Vorwerk, à domicile ou sur place.",
   },
   {
-    n: "03",
     title: "Devenir conseiller·ère",
     text: "Vendeuse à domicile Guy Demarle ou Kobold, à temps partiel ou complet. Stéphanie vous présente le métier.",
   },
@@ -82,8 +79,7 @@ const creations = [
   <section class="mx-auto max-w-4xl px-5 py-8 md:px-8 md:py-12">
     <div class="flex flex-col gap-10">
       {offers.map((o) => (
-        <div class="grid grid-cols-[3rem_1fr] gap-4 border-t border-taupe pt-6 first:border-t-0 first:pt-0 md:grid-cols-[4rem_1fr]">
-          <span class="font-display text-2xl text-fir/40 md:text-3xl">{o.n}</span>
+        <div class="border-t border-taupe pt-6 first:border-t-0 first:pt-0">
           <div>
             <h2 class="text-2xl text-fir md:text-3xl">{o.title}</h2>
             <p class="mt-2 max-w-xl text-base leading-relaxed text-ink/75">{o.text}</p>
